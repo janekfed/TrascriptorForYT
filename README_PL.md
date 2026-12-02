@@ -1,55 +1,57 @@
-# TrascriptorForYT
+# VidDownloader
 
 [English version](README.md) · [Wersja polska](README_PL.md)
 
-**Od linku z YouTube do transkryptu w pliku TXT.**
+**Od skopiowanego linku do filmu zapisanego na komputerze.**
 
-TrascriptorForYT to aplikacja dla Windows, która tworzy transkrypty filmów z YouTube. Skopiuj link i uruchom program. Aplikacja najpierw korzysta z dostępnych napisów. Jeśli nie może ich pobrać, rozpoznaje mowę lokalnie.
+VidDownloader to aplikacja dla Windows do pobierania filmów z YouTube, Instagrama i Facebooka. Skopiuj link i uruchom program. Krótkie filmy zapisze jako MP4 do udostępniania, a dłuższe jako MKV.
 
-[Pobierz TrascriptorForYT](https://github.com/janekfed/TrascriptorForYT/releases/latest)
+[Pobierz VidDownloader](https://github.com/janekfed/VidDownloader/releases/latest)
 
 ## Szybki start
 
-1. Pobierz `TrascriptorForYT_v1.0_PL.zip` lub `TrascriptorForYT_v1.0_EN.zip` z sekcji **Assets** i rozpakuj całe archiwum.
-2. Skopiuj link do filmu z YouTube do schowka.
-3. W rozpakowanym folderze uruchom `TrascriptorForYT_v1.0_PL.cmd` dla wersji polskiej lub `TrascriptorForYT_v1.0_EN.cmd` dla angielskiej.
-4. Transkrypcja rozpocznie się automatycznie. Jeśli w schowku brakuje poprawnego linku, skopiuj go i naciśnij **Enter** w oknie programu.
+1. Pobierz `VidDownloader_v1.0_PL.zip` lub `VidDownloader_v1.0_EN.zip` z sekcji **Assets** i rozpakuj całe archiwum.
+2. Skopiuj link do filmu do schowka.
+3. Uruchom `VidDownloader_v1.0_PL.cmd` dla wersji polskiej lub `VidDownloader_v1.0_EN.cmd` dla angielskiej.
+4. Pobieranie rozpocznie się automatycznie. Jeśli w schowku brakuje poprawnego linku, skopiuj go i naciśnij **Enter** w oknie programu.
 
-Gotowe transkrypty znajdziesz w `Pobrane\TrascriptorForYT`. Jeśli folder Pobrane został przeniesiony lub przekierowany, aplikacja użyje jego aktualnej lokalizacji.
+Filmy trafiają do `Pobrane\VidDownloader`. Jeśli systemowy folder Pobrane został przeniesiony lub przekierowany, aplikacja utworzy podfolder `VidDownloader` w jego aktualnej lokalizacji.
 
 ## Najważniejsze funkcje
 
-- Automatyczny start po odczytaniu linku do filmu ze schowka.
-- Pobieranie dostępnych napisów lub tworzenie transkryptu przez lokalne rozpoznawanie mowy.
-- Zapis transkryptów jako plików tekstowych TXT.
-- Automatyczne wykrywanie folderu Pobrane i dodawanie numeru do nazwy, gdy plik już istnieje.
-- Informacje o postępie w oknie o zmiennym rozmiarze i szczegóły w razie błędu.
+- Automatyczny start po odczytaniu linku ze schowka.
+- Obsługa filmów z YouTube, rolek z Instagrama i linków do wideo z Facebooka, w tym Facebook Watch.
+- Zapis filmów krótszych niż 20 minut jako MP4 z obrazem H.264 i dźwiękiem AAC, jeśli film ma ścieżkę audio.
+- Zapis filmów trwających co najmniej 20 minut lub o nieznanej długości jako MKV bez ponownego kodowania.
+- Automatyczne wykrywanie systemowego folderu Pobrane i zapis filmów w jego podfolderze `VidDownloader`.
+- Ochrona istniejących plików przez dodanie numeru, gdy nazwa jest już zajęta.
+- Informacje o trzech etapach pracy w konsoli.
 - Polska i angielska wersja programu.
 
 ## Jak działa program
 
-TrascriptorForYT korzysta z yt-dlp do pobierania napisów i, w razie potrzeby, dźwięku. Przy pierwszym użyciu aplikacja przygotowuje środowisko Pythona dla potrzebnych bibliotek. Jeśli nie uda się pobrać napisów, program pobiera dźwięk i rozpoznaje mowę lokalnie za pomocą faster-whisper. Model Whisper jest pobierany przy pierwszej lokalnej transkrypcji i zostaje na komputerze.
+VidDownloader używa yt-dlp do odczytania informacji o filmie i pobrania dostępnych strumieni. FFprobe sprawdza pobrany plik. FFmpeg tworzy wynikowy MP4 lub w razie potrzeby przepakowuje strumienie do MKV.
 
-Po zapisaniu pliku TXT aplikacja otwiera folder wyników i zamyka się. Jeśli przetwarzanie się nie powiedzie, okno pozostaje otwarte z informacją o błędzie.
+Po zapisaniu filmu aplikacja otwiera folder `Pobrane\VidDownloader` i zamyka się. W razie błędu okno pozostaje otwarte, żeby można było przeczytać komunikat.
 
-## Prywatność i jakość transkrypcji
+## Prywatność i jakość wideo
 
-Aplikacja łączy się z YouTube, aby pobrać napisy lub dźwięk. Korzysta też z internetu, gdy potrzebuje pobrać biblioteki i model. Rozpoznawanie mowy odbywa się na Twoim komputerze, a plik TXT jest zapisywany lokalnie.
+Aplikacja łączy się z serwisem źródłowym, aby pobrać film. Konwersja odbywa się na Twoim komputerze, a plik wynikowy jest zapisywany lokalnie.
 
-Jakość transkryptu zależy od dostępnych napisów lub wyrazistości nagrania. Plik TXT zawiera tekst bez znaczników czasu. Wersje PL i EN określają język interfejsu. Aplikacja nie tłumaczy transkryptów.
+MP4 jest kodowany z myślą o zgodności z aplikacjami do udostępniania. MKV zachowuje pobrane strumienie. Jakość i dostępność materiału zależą od filmu i serwisu.
 
 ## Wymagania
 
-- 64-bitowy Windows 10 lub Windows 11.
-- 64-bitowy [Python 3.12](https://www.python.org/downloads/windows/) z Tkinterem.
-- Internet do pobrania napisów lub dźwięku oraz do pierwszego pobrania bibliotek i modelu.
+- Windows 10 lub Windows 11 z Windows PowerShell 5.1.
+- Dostęp do internetu.
+- yt-dlp, FFmpeg i FFprobe dostępne w PATH lub obok skryptu.
+- Wersja FFmpeg z filtrem `zscale` do konwersji HDR na SDR przy tworzeniu MP4.
 
 ## Oprogramowanie zewnętrzne
 
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) pobiera napisy i dźwięk.
-- [faster-whisper](https://github.com/SYSTRAN/faster-whisper) lokalnie rozpoznaje mowę.
-- Tkinter, dołączany do Pythona, obsługuje interfejs okienkowy.
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) odczytuje informacje o filmie i pobiera strumienie.
+- [FFmpeg i FFprobe](https://ffmpeg.org/) konwertują, przepakowują i sprawdzają pliki wideo.
 
 ## Zgłaszanie problemów
 
-Jeśli transkrypcja się nie powiedzie, podaj wersję Windows, wersję TrascriptorForYT i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/TrascriptorForYT/issues/new).
+Jeśli pobieranie się nie powiedzie, podaj wersję Windows, wersję VidDownloadera, serwis źródłowy i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/VidDownloader/issues/new).
