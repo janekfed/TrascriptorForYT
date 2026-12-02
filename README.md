@@ -53,3 +53,9 @@ Transcript quality depends on the available captions or the clarity of the audio
 ## Feedback
 
 If transcription fails, include your Windows version, TrascriptorForYT version, and the error text when [opening an issue](https://github.com/janekfed/TrascriptorForYT/issues/new).
+
+## ☕ Support
+
+If you find this tool useful, consider buying me a coffee!
+
+[![Send caffeine](https://img.buymeacoffee.com/button-api/?text=Send%20caffeine&slug=janfedorowicz&button_colour=46bfc8&font_colour=000000&font_family=Comic&outline_colour=000000&coffee_colour=FFDD00)](https://www.buymeacoffee.com/janfedorowicz)
