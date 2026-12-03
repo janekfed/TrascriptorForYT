@@ -4,55 +4,48 @@
 
 **Od linku z YouTube do transkryptu w pliku TXT.**
 
-TrascriptorForYT to aplikacja dla Windows, która tworzy transkrypty filmów z YouTube. Skopiuj link i uruchom program. Aplikacja najpierw korzysta z dostępnych napisów. Jeśli nie może ich pobrać, rozpoznaje mowę lokalnie.
+TrascriptorForYT zapisuje transkrypty filmów z YouTube w plikach TXT. Wystarczy skopiować link i uruchomić program. Aplikacja najpierw próbuje pobrać napisy. Jeśli nie może ich użyć, pobiera dźwięk i rozpoznaje mowę na Twoim komputerze.
 
 [Pobierz TrascriptorForYT](https://github.com/janekfed/TrascriptorForYT/releases/latest)
 
 ## Szybki start
 
-1. Pobierz `TrascriptorForYT_v1.0_PL.zip` lub `TrascriptorForYT_v1.0_EN.zip` z sekcji **Assets** i rozpakuj całe archiwum.
-2. Skopiuj link do filmu z YouTube do schowka.
-3. W rozpakowanym folderze uruchom `TrascriptorForYT_v1.0_PL.cmd` dla wersji polskiej lub `TrascriptorForYT_v1.0_EN.cmd` dla angielskiej.
-4. Transkrypcja rozpocznie się automatycznie. Jeśli w schowku brakuje poprawnego linku, skopiuj go i naciśnij **Enter** w oknie programu.
+1. Pobierz `TrascriptorForYT_v1.1_PL.zip` z sekcji **Assets** i rozpakuj całe archiwum do folderu, w którym chcesz trzymać program.
+2. Uruchom `Utwórz skrót z ikoną.cmd`. Plik utworzy skrót **TrascriptorForYT** w folderze programu i na Pulpicie, po czym sam się usunie.
+3. Skopiuj link do filmu z YouTube i otwórz skrót. Program rozpocznie pracę automatycznie.
+4. Jeśli aplikacja już czeka na link, skopiuj go i naciśnij **Enter** w oknie programu.
 
-Gotowe transkrypty znajdziesz w `Pobrane\TrascriptorForYT`. Jeśli folder Pobrane został przeniesiony lub przekierowany, aplikacja użyje jego aktualnej lokalizacji.
+Gotowe pliki znajdziesz w `Pobrane\TrascriptorForYT`. Program wykrywa bieżącą lokalizację folderu Pobrane, także po jego przeniesieniu.
 
-## Najważniejsze funkcje
+## Okno aplikacji
 
-- Automatyczny start po odczytaniu linku do filmu ze schowka.
-- Pobieranie dostępnych napisów lub tworzenie transkryptu przez lokalne rozpoznawanie mowy.
-- Zapis transkryptów jako plików tekstowych TXT.
-- Automatyczne wykrywanie folderu Pobrane i dodawanie numeru do nazwy, gdy plik już istnieje.
-- Informacje o postępie w oknie o zmiennym rozmiarze i szczegóły w razie błędu.
-- Polska i angielska wersja programu.
+![Podgląd polskiego okna TrascriptorForYT](docs/screenshots/main-pl.png)
 
-## Jak działa program
+*Podgląd przygotowany na podstawie układu aplikacji.*
 
-TrascriptorForYT korzysta z yt-dlp do pobierania napisów i, w razie potrzeby, dźwięku. Przy pierwszym użyciu aplikacja przygotowuje środowisko Pythona dla potrzebnych bibliotek. Jeśli nie uda się pobrać napisów, program pobiera dźwięk i rozpoznaje mowę lokalnie za pomocą faster-whisper. Model Whisper jest pobierany przy pierwszej lokalnej transkrypcji i zostaje na komputerze.
+| Element | Co pokazuje |
+| --- | --- |
+| Status | Bieżący etap pracy lub prośbę o skopiowanie linku. |
+| Pasek postępu | Trwającą pracę, a gdy da się ją zmierzyć, także postęp. |
+| Przewijane szczegóły | Komunikaty z przebiegu działania i szczegóły błędów, które można skopiować. |
 
-Po zapisaniu pliku TXT aplikacja otwiera folder wyników i zamyka się. Jeśli przetwarzanie się nie powiedzie, okno pozostaje otwarte z informacją o błędzie.
+Okno zawsze używa ciemnego motywu. Po udanym zapisie program otwiera folder wyników i się zamyka. W razie błędu okno pozostaje otwarte z jego szczegółami.
 
-## Prywatność i jakość transkrypcji
+## Napisy i lokalna transkrypcja
 
-Aplikacja łączy się z YouTube, aby pobrać napisy lub dźwięk. Korzysta też z internetu, gdy potrzebuje pobrać biblioteki i model. Rozpoznawanie mowy odbywa się na Twoim komputerze, a plik TXT jest zapisywany lokalnie.
+Aplikacja próbuje pobrać napisy dodane przez twórcę lub wygenerowane automatycznie. Jeśli nie uda się pobrać użytecznych napisów, uruchamia model Whisper `small` na procesorze za pomocą faster-whisper. Wersje PL i EN określają język interfejsu. Tekst pozostaje w języku pobranych napisów lub rozpoznanej mowy.
 
-Jakość transkryptu zależy od dostępnych napisów lub wyrazistości nagrania. Plik TXT zawiera tekst bez znaczników czasu. Wersje PL i EN określają język interfejsu. Aplikacja nie tłumaczy transkryptów.
+Każdy transkrypt jest zapisywany jako plik TXT w UTF-8, bez znaczników czasu. Nazwa pliku pochodzi z tytułu filmu. Jeśli nazwa jest już zajęta, program dopisuje numer.
 
-## Wymagania
+## Konfiguracja i wymagania
 
-- 64-bitowy Windows 10 lub Windows 11.
-- 64-bitowy [Python 3.12](https://www.python.org/downloads/windows/) z Tkinterem.
-- Internet do pobrania napisów lub dźwięku oraz do pierwszego pobrania bibliotek i modelu.
+64-bitowy Windows 10 lub 11, Windows PowerShell 5.1, [64-bitowy Python 3.12 z Tkinterem](https://www.python.org/downloads/windows/) i dostęp do internetu. Jeśli brakuje Pythona, zainstaluj go przed uruchomieniem programu. TrascriptorForYT sam przygotowuje środowisko Pythona i instaluje yt-dlp. Faster-whisper, PyAV i model Whisper pobiera, gdy pierwszy raz potrzebuje lokalnej transkrypcji. Rozpoznawanie mowy odbywa się na Twoim komputerze, a plik TXT jest zapisywany lokalnie.
 
-## Oprogramowanie zewnętrzne
-
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) pobiera napisy i dźwięk.
-- [faster-whisper](https://github.com/SYSTRAN/faster-whisper) lokalnie rozpoznaje mowę.
-- Tkinter, dołączany do Pythona, obsługuje interfejs okienkowy.
+Po rozpakowaniu ZIP pozostaw folder `TrascriptorForYT_Data` obok pliku tworzącego skrót. Jeśli później przeniesiesz aplikację, uruchom wersjonowany plik CMD z folderu `TrascriptorForYT_Data` w nowej lokalizacji, aby odświeżyć skróty.
 
 ## Zgłaszanie problemów
 
-Jeśli transkrypcja się nie powiedzie, podaj wersję Windows, wersję TrascriptorForYT i treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/TrascriptorForYT/issues/new).
+Podaj wersję Windows i Pythona, wersję TrascriptorForYT oraz treść błędu w [zgłoszeniu na GitHubie](https://github.com/janekfed/TrascriptorForYT/issues).
 
 ## ☕ Wsparcie
 
